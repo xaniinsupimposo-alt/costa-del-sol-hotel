@@ -926,3 +926,20 @@ a { color: inherit; text-decoration: none; }
   .reveal { opacity: 1; transform: none; }
   .scroll-cue-line { animation: none; }
 }
+
+/* Verification fixes: keep the descending sun clear of the chapter navigation */
+@media (min-width: 961px) {
+  .sun-disc { right: calc(max(24px, 4.5vw) + 170px); }
+}
+
+/* Local shading behind chapter text without darkening the whole film */
+.chapter-slide { isolation: isolate; }
+.chapter-slide::before {
+  content: "";
+  position: absolute;
+  z-index: -1;
+  inset: -18px -28px;
+  background: rgba(4, 23, 38, 0.66);
+  filter: blur(22px);
+  pointer-events: none;
+}
